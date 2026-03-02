@@ -43,18 +43,37 @@
         <li>點擊下方按鈕觸發事件。</li>
         <li>觀察是否有 <code>collect</code> 請求發送至 google.com/ads。</li>
     </ol>
-<!--
+
     <div class="btn-group">
-        <button onclick="simulateCelebrusPush(1)">模擬推送 visit_count = 1</button>
+        <button onclick="init_ads()">初始化</button>
         <button onclick="simulateCelebrusPush(5)">模擬推送 visit_count = 5</button>
         <button onclick="simulateCelebrusPush(10)">模擬推送 visit_count = 10</button>
         <button class="secondary" onclick="location.reload()">重新整理頁面</button>
     </div>
--->
     <div id="status-log" class="log-box">
         > 系統就緒，等待操作...
     </div>
 </div>
+
+<script>
+    function init_ads(){
+	  const script = document.createElement('script');
+	  script.src = "https://www.googletagmanager.com/gtag/js?id=AW-17988325296";
+	  script.async = true; // 非同步載入
+
+	  // 載入完成後執行回呼函數
+	  script.onload = () => {
+		  window.dataLayer = window.dataLayer || [];
+		  function gtag(){dataLayer.push(arguments);}
+		  gtag('js', new Date());
+
+		  gtag('config', 'AW-17988325296');
+	  };
+
+	  document.head.appendChild(script);
+    }
+  
+</script>
 <!--
 <script>
     function simulateCelebrusPush(count) {
